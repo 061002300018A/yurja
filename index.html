@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT Yurja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            yurja: {
+              ink: "#102033",
+              steel: "#1b3552",
+              sky: "#1d6fa3",
+              cyan: "#20a4b8",
+              mist: "#eef6fb",
+              sand: "#f8fafc"
+            }
+          },
+          boxShadow: {
+            soft: "0 20px 45px -28px rgba(16, 32, 51, 0.38)",
+            float: "0 24px 50px -30px rgba(16, 32, 51, 0.45)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(32, 164, 184, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(29, 111, 163, 0.12), transparent 24%),
+        linear-gradient(180deg, #f8fafc 0%, #eef6fb 100%);
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .surface-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-banner {
+      background:
+        linear-gradient(115deg, rgba(16, 32, 51, 0.84), rgba(27, 53, 82, 0.72), rgba(29, 111, 163, 0.45)),
+        url("./GES775-Eng-Tech-935x572.jpg") center/cover no-repeat;
+    }
+
+    .pressed-button {
+      position: relative;
+      transform: translateY(0);
+      box-shadow: 0 14px 24px -16px rgba(16, 32, 51, 0.65);
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .pressed-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 30px -18px rgba(16, 32, 51, 0.62);
+      filter: brightness(1.02);
+    }
+
+    .pressed-button:active {
+      transform: translateY(4px) scale(0.99);
+      box-shadow: 0 8px 18px -14px rgba(16, 32, 51, 0.55);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1d6fa3, #20a4b8);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+  </style>
+</head>
+<body class="text-yurja-ink antialiased">
+
+  <!-- Navbar -->
+  <nav class="glass-nav sticky top-0 z-20 flex justify-between items-center px-6 py-5 shadow-soft">
+    <h1 class="text-xl font-black tracking-wide text-yurja-steel">PT Yurja</h1>
+    <div class="space-x-6 text-sm font-semibold md:text-base">
+      <a href="#" class="nav-link text-yurja-steel transition hover:text-yurja-sky">Home</a>
+      <a href="#" class="nav-link text-yurja-steel transition hover:text-yurja-sky">Services</a>
+      <a href="#" class="nav-link text-yurja-steel transition hover:text-yurja-sky">Portfolio</a>
+      <a href="#" class="nav-link text-yurja-steel transition hover:text-yurja-sky">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="px-6 py-20 text-center md:py-24">
+    <div class="hero-banner mx-auto max-w-4xl rounded-[2rem] px-8 py-14 shadow-float ring-1 ring-white/20">
+      <span class="mb-5 inline-flex rounded-full bg-white/15 px-4 py-1 text-sm font-semibold text-white shadow-sm backdrop-blur-sm">
+        Solusi mesin industri yang presisi
+      </span>
+      <h2 class="mb-4 text-4xl font-black leading-tight text-white md:text-5xl">
+        Solusi Manufaktur Mesin untuk Bisnis Anda
+      </h2>
+      <p class="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-white/90">
+        Kami membantu industri mengembangkan mesin yang efisien, inovatif, dan sesuai kebutuhan.
+      </p>
+      <button class="pressed-button rounded-2xl bg-white px-7 py-3.5 font-semibold text-yurja-steel">
+        Konsultasi Sekarang
+      </button>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="px-6 py-16">
+    <h3 class="mb-10 text-center text-2xl font-black text-yurja-steel">Layanan Kami</h3>
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="surface-card rounded-[1.75rem] p-6 shadow-soft transition duration-200 hover:-translate-y-1 hover:shadow-float">
+        <div class="mb-4 inline-flex rounded-2xl bg-yurja-mist p-3 text-yurja-sky shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h10M7 12h6m-6 5h10M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/>
+          </svg>
+        </div>
+        <h4 class="mb-2 text-lg font-bold text-yurja-steel">Desain Mesin</h4>
+        <p class="leading-relaxed text-slate-600">Perancangan mesin sesuai kebutuhan industri Anda.</p>
+      </div>
+      <div class="surface-card rounded-[1.75rem] p-6 shadow-soft transition duration-200 hover:-translate-y-1 hover:shadow-float">
+        <div class="mb-4 inline-flex rounded-2xl bg-yurja-mist p-3 text-yurja-sky shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M6 7v10m12-10v10M8 10h8m-8 4h8M5 20h14"/>
+          </svg>
+        </div>
+        <h4 class="mb-2 text-lg font-bold text-yurja-steel">Custom Manufacturing</h4>
+        <p class="leading-relaxed text-slate-600">Pembuatan mesin khusus dengan kualitas terbaik.</p>
+      </div>
+      <div class="surface-card rounded-[1.75rem] p-6 shadow-soft transition duration-200 hover:-translate-y-1 hover:shadow-float">
+        <div class="mb-4 inline-flex rounded-2xl bg-yurja-mist p-3 text-yurja-sky shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16h6M7 5h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2z"/>
+          </svg>
+        </div>
+        <h4 class="mb-2 text-lg font-bold text-yurja-steel">Konsultasi Teknik</h4>
+        <p class="leading-relaxed text-slate-600">Diskusi langsung dengan tim ahli kami.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="bg-white/45 px-6 py-16 backdrop-blur-sm">
+    <h3 class="mb-10 text-center text-2xl font-black text-yurja-steel">Portfolio</h3>
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="surface-card rounded-[1.75rem] p-6 shadow-soft transition duration-200 hover:-translate-y-1 hover:shadow-float">
+        <p class="text-lg font-bold text-yurja-steel">Mesin Briket</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Desain efisien untuk produksi yang stabil dan mudah dirawat.</p>
+      </div>
+      <div class="surface-card rounded-[1.75rem] p-6 shadow-soft transition duration-200 hover:-translate-y-1 hover:shadow-float">
+        <p class="text-lg font-bold text-yurja-steel">Mesin Produksi</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Sistem manufaktur yang dirancang untuk performa dan konsistensi.</p>
+      </div>
+      <div class="surface-card rounded-[1.75rem] p-6 shadow-soft transition duration-200 hover:-translate-y-1 hover:shadow-float">
+        <p class="text-lg font-bold text-yurja-steel">Custom Project</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Pengembangan solusi mesin khusus untuk kebutuhan operasional unik.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="px-6 py-16 text-center">
+    <div class="mx-auto max-w-3xl rounded-[2rem] bg-gradient-to-br from-yurja-steel via-yurja-sky to-yurja-cyan px-8 py-12 text-white shadow-float">
+      <h3 class="mb-4 text-2xl font-black">Hubungi Kami</h3>
+      <p class="mb-6 text-base text-white/90 md:text-lg">Diskusikan kebutuhan mesin Anda sekarang.</p>
+      <button class="pressed-button rounded-2xl bg-white px-7 py-3.5 font-semibold text-yurja-steel">
+        Contact Us
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/60 bg-white/80 p-6 text-center text-sm text-slate-600 backdrop-blur-sm">
+    <p>© 2026 PT Yurja. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
